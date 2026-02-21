@@ -1,0 +1,928 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap");
+
+:root {
+  --wall:      #f5ede0;
+  --wall2:     #ede0cc;
+  --floor:     #8b6340;
+  --floor2:    #7a5530;
+  --wood:      #c49a6c;
+  --wood-dark: #9c7248;
+  --canvas-bg: #fdf8f0;
+  --shadow:    rgba(80,40,0,0.18);
+  --ink:       #2c1a0e;
+  --muted:     #8c7060;
+  --cream:     #fdf6ec;
+  --gold:      #d4a843;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Lato', sans-serif;
+  background: var(--floor);
+  min-height: 100vh;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* ── ROOM ── */
+.room {
+  position: relative;
+  width: 100vw;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: visible;
+}
+
+/* Wall */
+.wall {
+  position: absolute;
+  inset: 0;
+  bottom: 30%;
+  background: linear-gradient(160deg, #f7efe2 0%, #ede0cc 60%, #e0cfb8 100%);
+}
+
+/* Subtle wall texture - linen */
+.wall::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(180,140,90,0.04) 3px, rgba(180,140,90,0.04) 4px),
+    repeating-linear-gradient(90deg, transparent, transparent 3px, rgba(180,140,90,0.04) 3px, rgba(180,140,90,0.04) 4px);
+}
+
+/* Golden light patch from window */
+.wall::after {
+  content: '';
+  position: absolute;
+  top: -10%;
+  right: 5%;
+  width: 35%;
+  height: 80%;
+  background: radial-gradient(ellipse at 70% 20%, rgba(255,215,100,0.18) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+/* Floor */
+.floor {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 20%;
+  background: linear-gradient(180deg, #8b6340 0%, #7a5530 100%);
+  overflow: hidden;
+}
+
+/* Wood floor planks */
+.floor::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(90deg,
+      transparent 0px, transparent 119px,
+      rgba(0,0,0,0.08) 119px, rgba(0,0,0,0.08) 121px),
+    repeating-linear-gradient(180deg,
+      transparent 0px, transparent 39px,
+      rgba(0,0,0,0.05) 39px, rgba(0,0,0,0.05) 40px);
+}
+
+.floor::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.15) 0%, transparent 40%);
+}
+
+/* Baseboard */
+.baseboard {
+  position: absolute;
+  bottom: 19%;
+  left: 0;
+  right: 0;
+  height: 18px;
+  background: linear-gradient(180deg, #d4b896, #c49a6c);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+  z-index: 2;
+}
+
+/* ── WINDOW on wall ── */
+.window {
+  position: absolute;
+  top: 6%;
+  right: 8%;
+  width: 130px;
+  height: 160px;
+  background: linear-gradient(135deg, #c8e8f8 0%, #e8f4ff 40%, #d4ecf7 100%);
+  border: 10px solid #c49a6c;
+  border-radius: 2px;
+  box-shadow: inset 0 0 20px rgba(150,200,240,0.4), 0 4px 12px rgba(0,0,0,0.2);
+  z-index: 1;
+}
+
+.window::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0; right: 0;
+  height: 3px;
+  background: #c49a6c;
+  transform: translateY(-50%);
+}
+
+.window::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0; bottom: 0;
+  width: 3px;
+  background: #c49a6c;
+  transform: translateX(-50%);
+}
+
+/* Window light rays on floor */
+.light-ray {
+  position: absolute;
+  bottom: 29%;
+  right: 12%;
+  width: 120px;
+  height: 80px;
+  background: linear-gradient(180deg, rgba(255,230,120,0.25) 0%, transparent 100%);
+  clip-path: polygon(10% 0%, 90% 0%, 100% 100%, 0% 100%);
+  z-index: 1;
+}
+
+/* ── SHELF ── */
+.shelf {
+  position: absolute;
+  top: 12%;
+  left: 4%;
+  width: clamp(120px, 13vw, 170px);
+  z-index: 3;
+}
+
+.shelf-board {
+  width: 100%;
+  height: 14px;
+  background: linear-gradient(180deg, #c49a6c, #9c7248);
+  border-radius: 2px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.2);
+  position: relative;
+  z-index: 2;
+}
+
+.shelf-items {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(3px, 0.5vw, 7px);
+  padding: 0 6px;
+  /* Sit directly above the shelf board */
+  position: absolute;
+  bottom: 14px;
+  left: 0;
+  right: 0;
+}
+
+/* Paint jars on shelf */
+.paint-jar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.jar-body {
+  width: 100%;
+  max-width: 22px;
+  border-radius: 3px 3px 4px 4px;
+  position: relative;
+}
+
+.jar-lid {
+  width: 100%;
+  max-width: 24px;
+  height: 6px;
+  background: rgba(0,0,0,0.25);
+  border-radius: 2px 2px 0 0;
+  margin-bottom: 1px;
+}
+
+.jar-label {
+  position: absolute;
+  bottom: 3px;
+  left: 0; right: 0;
+  height: 30%;
+  background: rgba(255,255,255,0.4);
+  margin: 0 2px;
+}
+
+/* ── PAINT BRUSHES leaning against wall ── */
+.brushes-left {
+  position: absolute;
+  bottom: 18%;
+  left: 2%;
+  z-index: 5;
+  display: flex;
+  gap: 6px;
+  align-items: flex-end;
+}
+
+.brush {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: bottom center;
+}
+
+.brush-handle {
+  border-radius: 2px;
+  position: relative;
+}
+
+.brush-ferrule {
+  width: 8px;
+  height: 8px;
+  background: linear-gradient(180deg, #aaa, #888);
+  border-radius: 1px;
+}
+
+.brush-bristles {
+  border-radius: 0 0 4px 4px;
+  margin-top: 1px;
+}
+
+/* ── PAINT WATER CUP ── */
+.water-cup {
+  position: absolute;
+  bottom: 18.5%;
+  left: 18%;
+  z-index: 4;
+}
+
+.cup-body {
+  width: 30px;
+  height: 36px;
+  background: linear-gradient(135deg, rgba(150,210,240,0.7), rgba(180,230,255,0.5));
+  border: 2px solid rgba(150,200,230,0.6);
+  border-radius: 0 0 4px 4px;
+  position: relative;
+  backdrop-filter: blur(2px);
+}
+
+.cup-body::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 3px;
+  right: 3px;
+  height: 2px;
+  background: rgba(100,160,200,0.4);
+  border-radius: 1px;
+}
+
+.cup-rim {
+  width: 34px;
+  height: 5px;
+  background: linear-gradient(180deg, #c49a6c, #9c7248);
+  border-radius: 2px;
+  margin: 0 -2px;
+}
+
+/* Brush in cup */
+.cup-brush {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%) rotate(8deg);
+  width: 5px;
+  height: 55px;
+  background: linear-gradient(180deg, #a0522d, #8b4513);
+  border-radius: 2px 2px 0 0;
+}
+
+.cup-brush::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: -1px;
+  width: 7px;
+  height: 12px;
+  background: #2c4a1e;
+  border-radius: 0 0 3px 3px;
+}
+
+/* ── PAINT TUBES on floor ── */
+.paint-tubes {
+  position: absolute;
+  bottom: 19.5%;
+  right: 4%;
+  z-index: 4;
+  display: flex;
+  gap: 4px;
+  align-items: flex-end;
+}
+
+.tube {
+  width: 14px;
+  height: 50px;
+  border-radius: 3px 3px 0 0;
+  position: relative;
+  transform-origin: bottom;
+}
+
+.tube::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 8px;
+  background: #888;
+  border-radius: 1px;
+}
+
+.tube::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0; right: 0;
+  height: 10px;
+  background: rgba(0,0,0,0.2);
+  border-radius: 0 0 2px 2px;
+}
+
+/* ── MAIN SCENE: easel + palette area ── */
+.scene {
+  position: absolute;
+  bottom: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: flex-end;
+  gap: 40px;
+  z-index: 10;
+  overflow: visible;
+}
+
+/* ── EASEL ── */
+.easel-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  overflow: visible;
+}
+
+/* Easel legs — SVG drawn in HTML, sits below canvas in normal flow */
+.easel-svg {
+  position: absolute;
+  bottom: -185px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9;
+  pointer-events: none;
+}
+
+/* Canvas on easel */
+.canvas-frame {
+  width: clamp(220px, 28vw, 340px);
+  aspect-ratio: 3/4;
+  background: var(--canvas-bg);
+  border: 8px solid #c49a6c;
+  border-radius: 2px;
+  box-shadow:
+    0 2px 0 #9c7248,
+    4px 6px 24px rgba(0,0,0,0.25),
+    inset 0 0 40px rgba(200,170,120,0.12);
+  position: relative;
+  cursor: pointer;
+  z-index: 10;
+  overflow: hidden;
+  transition: box-shadow 0.3s ease;
+}
+
+.canvas-frame:hover {
+  box-shadow:
+    0 2px 0 #9c7248,
+    6px 10px 32px rgba(0,0,0,0.3),
+    inset 0 0 40px rgba(200,170,120,0.12);
+}
+
+/* Upload prompt on blank canvas */
+.upload-prompt {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+  transition: opacity 0.3s;
+}
+
+.upload-icon {
+  font-size: clamp(2rem, 4vw, 3rem);
+  opacity: 0.4;
+  animation: iconFloat 3s ease-in-out infinite;
+}
+
+@keyframes iconFloat {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-6px); }
+}
+
+.upload-text {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(0.85rem, 1.5vw, 1.05rem);
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.upload-sub {
+  font-size: 0.7rem;
+  color: var(--muted);
+  opacity: 0.7;
+  letter-spacing: 1px;
+}
+
+/* Canvas linen texture overlay */
+.canvas-texture {
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(180,140,90,0.06) 3px, rgba(180,140,90,0.06) 4px),
+    repeating-linear-gradient(90deg, transparent, transparent 3px, rgba(180,140,90,0.06) 3px, rgba(180,140,90,0.06) 4px);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Uploaded image on canvas */
+#uploadedImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+  z-index: 1;
+}
+
+/* ── PAINTBRUSH LOADING ANIMATION ── */
+.loading-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--canvas-bg);
+  z-index: 5;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.loading-overlay.active { display: flex; }
+
+.brush-animation-wrap {
+  width: 80%;
+  position: relative;
+}
+
+.brush-stroke-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.brush-stroke-path {
+  fill: none;
+  stroke: #b5651d;
+  stroke-width: 12;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.7;
+  stroke-dasharray: 300;
+  stroke-dashoffset: 300;
+  animation: brushDraw 1.8s ease-in-out infinite;
+}
+
+.brush-stroke-path:nth-child(2) {
+  stroke: #4a7c59;
+  stroke-dashoffset: 300;
+  animation-delay: 0.4s;
+  opacity: 0.6;
+}
+
+.brush-stroke-path:nth-child(3) {
+  stroke: #c0392b;
+  stroke-dashoffset: 300;
+  animation-delay: 0.8s;
+  opacity: 0.5;
+}
+
+@keyframes brushDraw {
+  0%   { stroke-dashoffset: 300; opacity: 0; }
+  10%  { opacity: 0.7; }
+  60%  { stroke-dashoffset: 0; opacity: 0.7; }
+  85%  { stroke-dashoffset: 0; opacity: 0; }
+  100% { stroke-dashoffset: 300; opacity: 0; }
+}
+
+.loading-text {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--muted);
+  animation: loadTextFade 1.8s ease-in-out infinite;
+}
+
+@keyframes loadTextFade {
+  0%, 100% { opacity: 0.4; }
+  50%       { opacity: 1; }
+}
+
+/* ── WOODEN PALETTE (rectangle) ── */
+.palette-wrap {
+  position: relative;
+  z-index: 10;
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.palette-wrap.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.palette-rect {
+  position: relative;
+  width: clamp(170px, 21vw, 240px);
+}
+
+/* Blob grid sits over the SVG, padded to avoid thumb hole and edges */
+.palette-blobs {
+  position: absolute;
+  top: 18%;
+  left: 28%;
+  right: 8%;
+  bottom: 10%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 4px;
+  padding: 4px;
+  pointer-events: none;
+}
+
+.color-blob {
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25), inset 0 -2px 4px rgba(0,0,0,0.15), inset 0 2px 4px rgba(255,255,255,0.3);
+  transform: scale(0);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.4);
+  cursor: pointer;
+  pointer-events: all;
+  position: relative;
+  width: 70%;
+  aspect-ratio: 1;
+  margin: auto;
+}
+
+.color-blob.visible { transform: scale(1); }
+.color-blob:hover   { transform: scale(1.12); z-index: 10; }
+
+/* Tooltip on blob hover */
+.color-blob::after {
+  content: attr(data-hex);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.65rem;
+  font-family: 'Lato', sans-serif;
+  font-weight: 700;
+  padding: 3px 7px;
+  border-radius: 4px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  letter-spacing: 1px;
+  z-index: 20;
+}
+
+.color-blob:hover::after { opacity: 1; }
+
+/* ── TITLE ── */
+.app-title {
+  position: absolute;
+  top: 3%;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 20;
+  white-space: nowrap;
+}
+
+.app-title h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+  font-weight: 400;
+  color: var(--ink);
+  letter-spacing: 2px;
+  text-shadow: 0 2px 4px rgba(255,255,255,0.5);
+}
+
+.app-title p {
+  font-size: clamp(0.7rem, 1.2vw, 0.82rem);
+  color: var(--muted);
+  letter-spacing: 3px;
+  margin-top: 4px;
+  text-transform: uppercase;
+}
+
+/* ── COLOUR DETAILS PANEL ── */
+.color-details {
+  position: absolute;
+  bottom: 32%;
+  right: 2%;
+  width: clamp(180px, 20vw, 230px);
+  background: rgba(253,246,236,0.92);
+  border: 1px solid rgba(196,154,108,0.4);
+  border-radius: 8px;
+  padding: 14px;
+  z-index: 20;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.4s, transform 0.4s;
+  display: none;
+}
+
+.color-details.visible {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.color-details-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.7rem;
+  color: var(--muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.color-swatch-large {
+  width: 100%;
+  height: 48px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.1);
+  transition: background 0.3s;
+}
+
+.color-values { display: flex; flex-direction: column; gap: 5px; }
+
+.color-value-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.72rem;
+}
+
+.color-value-label {
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-size: 0.62rem;
+}
+
+.color-value-text {
+  font-family: 'Lato', monospace;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.72rem;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: rgba(196,154,108,0.12);
+  transition: background 0.2s;
+}
+
+.color-value-text:hover { background: rgba(196,154,108,0.3); }
+.color-value-text.copied { background: #22c55e; color: white; }
+
+/* ── EXPORT BUTTONS ── */
+.export-bar {
+  position: absolute;
+  bottom: 6%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 20;
+  opacity: 0;
+  transition: opacity 0.5s 0.3s;
+}
+
+.export-bar.visible { opacity: 1; }
+
+.export-btn {
+  font-family: 'Lato', sans-serif;
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 1px;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.export-btn-primary {
+  background: var(--ink);
+  color: var(--cream);
+  box-shadow: 0 2px 0 rgba(0,0,0,0.3);
+}
+
+.export-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 4px 0 rgba(0,0,0,0.3); }
+
+.export-btn-secondary {
+  background: rgba(44,26,14,0.08);
+  color: var(--ink);
+  border: 1px solid rgba(44,26,14,0.2);
+}
+
+.export-btn-secondary:hover { background: rgba(44,26,14,0.15); }
+
+/* Reset button on canvas */
+.reset-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(0,0,0,0.35);
+  border: none;
+  color: white;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 15;
+  transition: background 0.2s;
+}
+
+.reset-btn:hover { background: rgba(0,0,0,0.55); }
+.reset-btn.visible { display: flex; }
+
+/* ── FOOTER ── */
+footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 8px 20px;
+  text-align: center;
+  z-index: 100;
+  pointer-events: none;
+}
+
+footer a {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.72rem;
+  color: rgba(44,26,14,0.45);
+  text-decoration: none;
+  letter-spacing: 1px;
+  pointer-events: all;
+  transition: color 0.2s;
+}
+
+footer a:hover { color: var(--ink); }
+
+/* ── TOAST ── */
+.toast {
+  position: fixed;
+  bottom: 50px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--ink);
+  color: var(--cream);
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  opacity: 0;
+  transition: opacity 0.3s, transform 0.3s;
+  z-index: 1000;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ── RESPONSIVE ── */
+
+/* ── Tablet (max 1024px) ── */
+@media (max-width: 1024px) {
+  .scene { gap: 24px; }
+  .canvas-frame { width: clamp(200px, 34vw, 280px); }
+  .palette-rect { width: clamp(150px, 18vw, 200px); }
+  .color-details { width: 180px; right: 1.5%; }
+  .window { width: 100px; height: 125px; right: 5%; }
+  .shelf { width: clamp(110px, 11vw, 140px); }
+  .brushes-left { left: 1%; gap: 4px; }
+  .water-cup { left: 15%; }
+}
+
+/* ── Small tablet / large phone landscape (max 768px) ── */
+@media (max-width: 768px) {
+  .floor { height: 16%; }
+  .baseboard { bottom: 15%; }
+  .scene { bottom: 14%; flex-direction: column; align-items: center; gap: 16px; }
+  .brushes-left { bottom: 14%; left: 1%; }
+  .water-cup { bottom: 14.5%; left: 12%; }
+  .paint-tubes { bottom: 15%; right: 2%; }
+
+  .canvas-frame { width: clamp(180px, 52vw, 260px); }
+  .palette-rect { width: clamp(160px, 46vw, 210px); }
+  .palette-wrap { transform: none; }
+
+  .color-details {
+    width: 150px;
+    top: 10%;
+    right: 2%;
+    bottom: auto;
+    font-size: 0.72rem;
+  }
+
+  .export-bar {
+    bottom: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .window { width: 75px; height: 90px; right: 3%; top: 8%; }
+  .shelf  { width: clamp(100px, 20vw, 130px); left: 1.5%; top: 16%; }
+  .app-title h1 { font-size: 1.5rem; }
+  .app-title p  { font-size: 0.65rem; }
+}
+
+/* ── Phone portrait (max 480px) ── */
+@media (max-width: 480px) {
+  .paint-tubes  { display: none; }
+  .brushes-left { display: none; }
+  .water-cup    { display: none; }
+  .window       { width: 60px; height: 75px; top: 7%; right: 2%; }
+  .shelf        { width: clamp(90px, 28vw, 120px); left: 1%; top: 18%; }
+  .light-ray    { display: none; }
+
+  .floor    { height: 12%; }
+  .baseboard { bottom: 11%; }
+  .scene    { bottom: 10%; gap: 12px; }
+
+  .canvas-frame { width: min(72vw, 260px); }
+  .palette-rect { width: min(62vw, 200px); }
+
+  .app-title { top: 2%; }
+  .app-title h1 { font-size: 1.3rem; }
+  .app-title p  { display: none; }
+
+  .color-details {
+    width: 140px;
+    top: 8%;
+    right: 1%;
+    padding: 10px;
+  }
+
+  .export-bar { bottom: 28px; gap: 6px; }
+  .export-btn { font-size: 0.68rem; padding: 7px 12px; }
+}
+
+/* ── Very small phones (max 360px) ── */
+@media (max-width: 360px) {
+  .canvas-frame { width: 80vw; }
+  .palette-rect { width: 68vw; }
+  .shelf { display: none; }
+}

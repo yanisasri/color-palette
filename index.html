@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Palette — Colour Extractor</title>
+<link rel="stylesheet" href="palette.css">
+</head>
+<body>
+
+<input type="file" id="fileInput" accept="image/*" style="display:none">
+<div id="toast" class="toast"></div>
+
+<div class="room">
+
+  <!-- Wall -->
+  <div class="wall"></div>
+
+  <!-- Window -->
+  <div class="window"></div>
+  <div class="light-ray"></div>
+
+  <!-- Baseboard -->
+  <div class="baseboard"></div>
+
+  <!-- Floor -->
+  <div class="floor"></div>
+
+  <!-- Title -->
+  <div class="app-title">
+    <h1>Palette</h1>
+    <p>colour extractor</p>
+  </div>
+
+  <!-- ── SHELF with paint jars ── -->
+  <div class="shelf">
+    <div class="shelf-items">
+      <!-- Jar 1 - cobalt blue -->
+      <div class="paint-jar">
+        <div class="jar-lid" style="background:#4a6fa5"></div>
+        <div class="jar-body" style="height:32px;background:linear-gradient(135deg,#5b84c4,#3a5a8a)">
+          <div class="jar-label"></div>
+        </div>
+      </div>
+      <!-- Jar 2 - crimson -->
+      <div class="paint-jar">
+        <div class="jar-lid" style="background:#8b2020"></div>
+        <div class="jar-body" style="height:38px;background:linear-gradient(135deg,#c0392b,#8b2020)">
+          <div class="jar-label"></div>
+        </div>
+      </div>
+      <!-- Jar 3 - ochre -->
+      <div class="paint-jar">
+        <div class="jar-lid" style="background:#b8860b"></div>
+        <div class="jar-body" style="height:28px;background:linear-gradient(135deg,#d4a843,#b8860b)">
+          <div class="jar-label"></div>
+        </div>
+      </div>
+      <!-- Jar 4 - viridian -->
+      <div class="paint-jar">
+        <div class="jar-lid" style="background:#2e6b4f"></div>
+        <div class="jar-body" style="height:35px;background:linear-gradient(135deg,#3d8f68,#2e6b4f)">
+          <div class="jar-label"></div>
+        </div>
+      </div>
+      <!-- Jar 5 - umber -->
+      <div class="paint-jar">
+        <div class="jar-lid" style="background:#5c3317"></div>
+        <div class="jar-body" style="height:30px;background:linear-gradient(135deg,#7a4520,#5c3317)">
+          <div class="jar-label"></div>
+        </div>
+      </div>
+    </div>
+    <div class="shelf-board"></div>
+  </div>
+
+  <!-- ── BRUSHES leaning on left wall ── -->
+  <div class="brushes-left">
+    <!-- Brush 1 - long flat -->
+    <div class="brush" style="transform:rotate(-8deg)">
+      <div class="brush-bristles" style="width:10px;height:18px;background:linear-gradient(180deg,#8b6914,#c4940a);border-radius:1px 1px 3px 3px"></div>
+      <div class="brush-ferrule"></div>
+      <div class="brush-handle" style="width:6px;height:80px;background:linear-gradient(90deg,#c49a6c,#a07040)"></div>
+    </div>
+    <!-- Brush 2 - round -->
+    <div class="brush" style="transform:rotate(3deg)">
+      <div class="brush-bristles" style="width:7px;height:22px;background:linear-gradient(180deg,#2c4a1e,#4a7c34);border-radius:50% 50% 5px 5px"></div>
+      <div class="brush-ferrule" style="width:9px"></div>
+      <div class="brush-handle" style="width:5px;height:95px;background:linear-gradient(90deg,#e8c090,#c49a6c)"></div>
+    </div>
+    <!-- Brush 3 - fan -->
+    <div class="brush" style="transform:rotate(-4deg)">
+      <div class="brush-bristles" style="width:16px;height:10px;background:linear-gradient(180deg,#8b4513,#c0703a);clip-path:ellipse(50% 80% at 50% 100%);border-radius:0"></div>
+      <div class="brush-ferrule" style="width:10px"></div>
+      <div class="brush-handle" style="width:6px;height:70px;background:linear-gradient(90deg,#d4b48c,#b08050)"></div>
+    </div>
+    <!-- Brush 4 - filbert -->
+    <div class="brush" style="transform:rotate(6deg)">
+      <div class="brush-bristles" style="width:9px;height:19px;background:linear-gradient(180deg,#5c2d0e,#8b4513);border-radius:30% 30% 5px 5px"></div>
+      <div class="brush-ferrule" style="width:11px"></div>
+      <div class="brush-handle" style="width:7px;height:88px;background:linear-gradient(90deg,#c8a070,#a07848)"></div>
+    </div>
+  </div>
+
+  <!-- ── WATER CUP ── -->
+  <div class="water-cup">
+    <div class="cup-brush"></div>
+    <div class="cup-rim"></div>
+    <div class="cup-body"></div>
+  </div>
+
+  <!-- ── PAINT TUBES on floor ── -->
+  <div class="paint-tubes">
+    <div class="tube" style="background:linear-gradient(180deg,#c0392b,#8b2020);transform:rotate(-12deg)"></div>
+    <div class="tube" style="background:linear-gradient(180deg,#2980b9,#1a5276);transform:rotate(5deg);height:42px"></div>
+    <div class="tube" style="background:linear-gradient(180deg,#f39c12,#d68910);transform:rotate(-3deg);height:55px"></div>
+    <div class="tube" style="background:linear-gradient(180deg,#27ae60,#1e8449);transform:rotate(8deg);height:38px"></div>
+    <div class="tube" style="background:linear-gradient(180deg,#8e44ad,#6c3483);transform:rotate(-6deg);height:48px"></div>
+  </div>
+
+  <!-- ── SCATTERED BRUSHES on floor ── -->
+  <svg style="position:absolute;bottom:19%;left:24%;z-index:3;opacity:0.85" width="90" height="20" viewBox="0 0 90 20">
+    <!-- Brush lying flat -->
+    <rect x="0" y="7" width="70" height="5" rx="2" fill="#c49a6c"/>
+    <rect x="0" y="7" width="8" height="5" rx="1" fill="#888"/>
+    <ellipse cx="4" cy="9.5" rx="4" ry="3" fill="#8b4513"/>
+    <!-- Second brush -->
+    <rect x="15" y="13" width="65" height="4" rx="2" fill="#d4b48c" transform="rotate(-8 15 13)"/>
+    <rect x="15" y="13" width="7" height="4" rx="1" fill="#999" transform="rotate(-8 15 13)"/>
+    <ellipse cx="18" cy="14" rx="3.5" ry="2.5" fill="#4a7c34" transform="rotate(-8 18 14)"/>
+  </svg>
+
+  <!-- ── MAIN SCENE ── -->
+  <div class="scene">
+
+    <!-- WOODEN PALETTE (left of easel) -->
+    <div class="palette-wrap" id="paletteWrap">
+      <div class="palette-rect" id="paletteSvgWrap">
+        <!-- Rectangular wooden palette -->
+        <svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;filter:drop-shadow(3px 5px 10px rgba(0,0,0,0.28))">
+          <!-- Wood body -->
+          <rect x="4" y="4" width="192" height="132" rx="12" fill="url(#rectWood)" stroke="#9c7248" stroke-width="2"/>
+          <!-- Wood grain lines -->
+          <line x1="20" y1="18" x2="180" y2="18" stroke="rgba(120,80,30,0.15)" stroke-width="1.2"/>
+          <line x1="16" y1="40" x2="184" y2="40" stroke="rgba(120,80,30,0.12)" stroke-width="1"/>
+          <line x1="16" y1="62" x2="184" y2="62" stroke="rgba(120,80,30,0.12)" stroke-width="1"/>
+          <line x1="16" y1="84" x2="184" y2="84" stroke="rgba(120,80,30,0.1)" stroke-width="1"/>
+          <line x1="16" y1="106" x2="184" y2="106" stroke="rgba(120,80,30,0.1)" stroke-width="1"/>
+          <!-- Top highlight -->
+          <rect x="4" y="4" width="192" height="14" rx="10" fill="rgba(255,255,255,0.14)"/>
+          <!-- Thumb hole -->
+          <ellipse cx="26" cy="26" rx="13" ry="14" fill="#b08050" stroke="#9c7248" stroke-width="1.5"/>
+          <ellipse cx="26" cy="26" rx="9" ry="10" fill="url(#holeGrad2)"/>
+          <defs>
+            <linearGradient id="rectWood" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%"   stop-color="#d4aa78"/>
+              <stop offset="50%"  stop-color="#c49a6c"/>
+              <stop offset="100%" stop-color="#a87848"/>
+            </linearGradient>
+            <radialGradient id="holeGrad2" cx="35%" cy="35%">
+              <stop offset="0%"  stop-color="#8b6340"/>
+              <stop offset="100%" stop-color="#5c3d18"/>
+            </radialGradient>
+          </defs>
+        </svg>
+        <!-- Colour blobs sit on top in a CSS grid -->
+        <div class="palette-blobs" id="paletteBlobs"></div>
+      </div>
+    </div>
+
+    <!-- EASEL + CANVAS -->
+    <div class="easel-wrap">
+      <!-- Easel wooden legs SVG behind the canvas -->
+      <svg class="easel-svg" width="360" height="200" viewBox="0 0 360 200"
+           style="pointer-events:none">
+        <!-- Left front leg (wide splay) -->
+        <line x1="110" y1="6" x2="20"  y2="192" stroke="#b08050" stroke-width="12" stroke-linecap="round"/>
+        <!-- Right front leg (wide splay) -->
+        <line x1="250" y1="6" x2="340" y2="192" stroke="#b08050" stroke-width="12" stroke-linecap="round"/>
+        <!-- Back leg (centre, leans slightly right) -->
+        <line x1="180" y1="6" x2="195" y2="192" stroke="#9c7248" stroke-width="10" stroke-linecap="round"/>
+        <!-- Horizontal cross brace connecting front legs -->
+        <line x1="42"  y1="148" x2="318" y2="148" stroke="#9c7248" stroke-width="8" stroke-linecap="round"/>
+        <!-- Brace end knobs -->
+        <circle cx="42"  cy="148" r="7" fill="#9c7248"/>
+        <circle cx="318" cy="148" r="7" fill="#9c7248"/>
+        <!-- Canvas shelf / ledge at top -->
+        <rect x="90" y="2" width="180" height="13" rx="4" fill="#c49a6c"/>
+        <!-- Top clamp bar -->
+        <rect x="90" y="-4" width="180" height="9"  rx="3" fill="#a07840"/>
+        <!-- Clamp bolts -->
+        <circle cx="118" cy="6" r="5" fill="#9c7248"/>
+        <circle cx="242" cy="6" r="5" fill="#9c7248"/>
+        <!-- Tray at the bottom of the legs -->
+        <line x1="28" y1="178" x2="330" y2="178" stroke="#b08050" stroke-width="10" stroke-linecap="round"/>
+        <line x1="28" y1="188" x2="330" y2="188" stroke="#9c7248" stroke-width="5"  stroke-linecap="round"/>
+      </svg>
+
+      <!-- THE CANVAS (clickable) -->
+      <div class="canvas-frame" id="canvasFrame">
+        <!-- Canvas linen texture -->
+        <div class="canvas-texture"></div>
+
+        <!-- Upload prompt -->
+        <div class="upload-prompt" id="uploadPrompt">
+          <div class="upload-icon">🖼️</div>
+          <div class="upload-text">Click to place your image on the easel</div>
+          <div class="upload-sub">or drag & drop · jpg, png, webp</div>
+        </div>
+
+        <!-- Paintbrush loading animation -->
+        <div class="loading-overlay" id="loadingOverlay">
+          <svg class="brush-stroke-svg" viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg">
+            <path class="brush-stroke-path"
+              d="M 10 30 Q 50 10 100 35 Q 140 55 190 25"/>
+            <path class="brush-stroke-path"
+              d="M 10 42 Q 60 22 110 46 Q 155 62 190 38"
+              stroke="#4a7c59"/>
+            <path class="brush-stroke-path"
+              d="M 10 20 Q 40 40 90 22 Q 140 8 190 30"
+              stroke="#c0392b"/>
+          </svg>
+          <div class="loading-text">mixing colours...</div>
+        </div>
+
+        <!-- Uploaded image -->
+        <img id="uploadedImage" alt="Uploaded artwork" draggable="false"/>
+
+        <!-- Reset button -->
+        <button class="reset-btn" id="resetBtn" onclick="resetCanvas()" title="Clear canvas">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── COLOUR DETAIL PANEL ── -->
+  <div class="color-details" id="colorDetails" style="opacity:0;transform:translateY(10px)">
+    <div class="color-details-title">Selected Colour</div>
+    <div class="color-swatch-large" id="swatchLarge"></div>
+    <div class="color-values">
+      <div class="color-value-row">
+        <span class="color-value-label">Name</span>
+        <span id="detailName" style="font-size:0.72rem;color:var(--ink);font-weight:700"></span>
+      </div>
+      <div class="color-value-row">
+        <span class="color-value-label">HEX</span>
+        <span class="color-value-text" id="detailHex" title="Click to copy"></span>
+      </div>
+      <div class="color-value-row">
+        <span class="color-value-label">RGB</span>
+        <span class="color-value-text" id="detailRgb" title="Click to copy"></span>
+      </div>
+      <div class="color-value-row">
+        <span class="color-value-label">HSL</span>
+        <span class="color-value-text" id="detailHsl" title="Click to copy"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── EXPORT BAR ── -->
+  <div class="export-bar" id="exportBar">
+    <button class="export-btn export-btn-primary" onclick="exportCSS()">↓ CSS Variables</button>
+    <button class="export-btn export-btn-primary" onclick="exportSwatch()">↓ Swatch PNG</button>
+  </div>
+
+</div><!-- .room -->
+
+<!-- Footer -->
+<footer>
+  <a href="https://yanisa.netlify.app/" target="_blank" rel="noreferrer">yanisa srisa-ard</a>
+</footer>
+
+<script src="palette.js"></script>
+</body>
+</html>
